@@ -332,7 +332,7 @@
       modalTitle.textContent = trigger.dataset.projectTitle || "Detail Proyek";
       modalScope.textContent = trigger.dataset.projectScope || "";
       modalDetail.textContent = trigger.dataset.projectDetail || "";
-      modalExtLink.href = trigger.dataset.projectUrl || "https://github.com/username-anda";
+      modalExtLink.href = trigger.dataset.projectUrl || "https://github.com/Rifqi20Te2a";
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       if (closeBtn) closeBtn.focus();
@@ -365,11 +365,10 @@
   }
 
   /* ========================================================================
-     7. Copy Email, Toast Notification, Print CV & Dynamic Year
+     7. Copy Email, Toast Notification & Dynamic Year
      ======================================================================== */
   function initUtilities() {
     const copyBtn = document.getElementById("copy-email-btn");
-    const printBtn = document.getElementById("print-cv-btn");
     const toastEl = document.getElementById("toast");
     const yearEl = document.getElementById("current-year");
     let toastTimer = null;
@@ -408,12 +407,6 @@
         } catch {
           showToast("Gagal menyalin otomatis. Silakan salin alamat email secara manual.");
         }
-      });
-    }
-
-    if (printBtn) {
-      printBtn.addEventListener("click", () => {
-        window.print();
       });
     }
   }
