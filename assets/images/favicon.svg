@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Telecom Node Favicon">
+  <defs>
+    <linearGradient id="favG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#040917" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#favG)" stroke-opacity="0.45" stroke-width="1.5" />
+  <g stroke="url(#favG)" stroke-width="2.4" stroke-linecap="round">
+    <line x1="17" y1="21" x2="47" y2="18" />
+    <line x1="17" y1="21" x2="32" y2="47" />
+    <line x1="47" y1="18" x2="32" y2="47" />
+    <line x1="32" y1="30" x2="17" y2="21" />
+    <line x1="32" y1="30" x2="47" y2="18" />
+    <line x1="32" y1="30" x2="32" y2="47" />
+  </g>
+  <circle cx="17" cy="21" r="4.2" fill="#22d3ee" />
+  <circle cx="47" cy="18" r="4.2" fill="#a855f7" />
+  <circle cx="32" cy="47" r="4.2" fill="#22d3ee" />
+  <circle cx="32" cy="30" r="4.8" fill="#f8fafc" stroke="url(#favG)" stroke-width="2" />
+</svg>
