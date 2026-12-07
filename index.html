@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifqi Maulana — Digital CV | Network &amp; Telecommunications</title>
+  <meta
+    name="description"
+    content="Digital CV Rifqi Maulana — Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang dengan pengalaman IT Support (Zabbix, Access Point), proyek IoT ESP32, dan sertifikasi Cisco CCNA."
+  />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:title" content="Rifqi Maulana — Digital CV" />
+  <meta
+    property="og:description"
+    content="Portofolio dan Digital CV Rifqi Maulana di bidang Jaringan Telekomunikasi, IT Support, dan IoT."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Font sans-serif modern & monospace teknis -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Aksesibilitas: Tautan lompat ke konten utama -->
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Dekorasi Latar Belakang: Canvas Node & Garis + Ambient Aurora -->
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+
+  <!-- Navigasi Sticky -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#profile" class="brand" aria-label="Kembali ke bagian Profil">
+        <span class="brand-node" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.5"></circle>
+            <circle cx="18" cy="7" r="2.5"></circle>
+            <circle cx="12" cy="18" r="2.5"></circle>
+            <line x1="8.2" y1="7" x2="15.5" y2="7"></line>
+            <line x1="7.3" y1="8.2" x2="10.8" y2="15.8"></line>
+            <line x1="16.7" y1="9.2" x2="13.2" y2="15.8"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Rifqi Maulana</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#profile">Profile</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#certificates">Certificates</a></li>
+          <li><a class="nav-link nav-link-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== 1. PROFILE / HERO ==================== -->
+    <section class="section hero-section" id="profile" aria-labelledby="profile-heading">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Mahasiswa D4 Teknik Telekomunikasi &bull; Open to Network &amp; IT Roles</span>
+          </div>
+
+          <h1 class="hero-title" id="profile-heading">
+            <span class="text-gradient">Rifqi Maulana</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Teknik Telekomunikasi <span class="divider-dot" aria-hidden="true">&bull;</span> Network, IT Support &amp; IoT Systems
+          </p>
+
+          <p class="hero-description">
+            Saya mahasiswa Teknik Telekomunikasi di Politeknik Negeri Semarang yang memiliki ketertarikan tinggi untuk terlibat dalam dunia teknologi telekomunikasi. Bersemangat dalam mempelajari ilmu baru, terbiasa melakukan troubleshooting perangkat jaringan maupun IoT, dan senang berdiskusi antar tim.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span>Hubungi Saya</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary">Jelajahi Proyek</a>
+            <button type="button" class="btn btn-ghost" id="print-cv-btn" title="Cetak atau simpan halaman ini sebagai PDF">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Cetak CV</span>
+            </button>
+          </div>
+
+          <dl class="hero-bento-meta">
+            <div class="meta-card spotlight-card">
+              <dt>Domisili</dt>
+              <dd>Semarang, Jawa Tengah</dd>
+            </div>
+            <div class="meta-card spotlight-card">
+              <dt>Kampus</dt>
+              <dd>Politeknik Negeri Semarang</dd>
+            </div>
+            <div class="meta-card spotlight-card">
+              <dt>Kualifikasi</dt>
+              <dd>Cisco CCNA Series &amp; IoT</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-visual reveal" aria-label="Kartu Profil Rifqi Maulana">
+          <div class="profile-card spotlight-card">
+            <div class="profile-card-header">
+              <span class="mono-tag">ID // RM-TELECOM</span>
+              <span class="signal-pill">
+                <span class="signal-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span>ONLINE</span>
+              </span>
+            </div>
+
+            <div class="profile-image-wrap">
+              <div class="frame-corner top-left" aria-hidden="true"></div>
+              <div class="frame-corner top-right" aria-hidden="true"></div>
+              <div class="frame-corner bottom-left" aria-hidden="true"></div>
+              <div class="frame-corner bottom-right" aria-hidden="true"></div>
+
+              <img
+                src="assets/images/profile.jpg"
+                alt="Foto profil Rifqi Maulana"
+                class="profile-photo"
+                width="420"
+                height="460"
+              />
+            </div>
+
+            <div class="profile-card-footer">
+              <div class="telemetry-row">
+                <span class="telemetry-label">Program Studi</span>
+                <span class="telemetry-val">D4 Teknik Telekomunikasi</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="telemetry-label">Masa Studi</span>
+                <span class="telemetry-val cyan">2023 – 2027</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME ==================== -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 // PROFIL PERSONAL</span>
+          <h2 class="section-title" id="about-heading">About Me</h2>
+          <p class="section-lead">
+            Latar belakang akademik, minat teknologi telekomunikasi, serta karakter kerja dalam tim.
+          </p>
+        </div>
+
+        <div class="about-bento">
+          <article class="card spotlight-card about-narrative reveal">
+            <div class="narrative-badge">Ringkasan Personal</div>
+            <h3>Antusias di Bidang Telekomunikasi, Infrastruktur Jaringan &amp; Sistem IoT</h3>
+            <p>
+              Saya merupakan mahasiswa D4 Teknik Telekomunikasi di Politeknik Negeri Semarang (2023–2027) dengan fondasi kejuruan Teknik Komputer dan Jaringan dari SMK Nurul Islami Semarang. Perjalanan pendidikan tersebut membentuk pemahaman saya dari sisi dasar jaringan komputer hingga implementasi sistem telekomunikasi.
+            </p>
+            <p>
+              Melalui pengalaman magang sebagai IT Support di PT Pertamina Patra Niaga serta perancangan proyek mikrokontroler berbasis ESP32, saya terbiasa menangani konfigurasi alamat IP dan monitoring Zabbix, pemasangan jaringan Access Point, serta melakukan troubleshooting sensor dan kolaborasi tim secara efektif.
+            </p>
+            <div class="narrative-highlights">
+              <span class="highlight-chip">Cisco CCNA Track</span>
+              <span class="highlight-chip">Zabbix &amp; IP Network</span>
+              <span class="highlight-chip">ESP32 &amp; Sensor IoT</span>
+            </div>
+          </article>
+
+          <div class="about-pillars">
+            <article class="card spotlight-card pillar-card reveal">
+              <div class="pillar-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Minat Utama</h3>
+                <p>Teknologi telekomunikasi, infrastruktur jaringan komputer &amp; enterprise networking (CCNA), pemantauan perangkat jaringan via Zabbix, serta pengembangan sistem otomatis berbasis IoT.</p>
+              </div>
+            </article>
+
+            <article class="card spotlight-card pillar-card reveal">
+              <div class="pillar-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Karakter Kerja</h3>
+                <p>Memiliki semangat tinggi dalam mempelajari ilmu baru, senang berdiskusi antar tim, berpikir kritis dalam menganalisis kendala teknis, serta terlatih dalam kepemimpinan dan kerja sama.</p>
+              </div>
+            </article>
+
+            <article class="card spotlight-card pillar-card reveal">
+              <div class="pillar-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Tujuan Karier</h3>
+                <p>Terlibat aktif dan berkembang sebagai Network Engineer, IT Support Specialist, atau Telecommunications Engineer yang menjaga keandalan jaringan komunikasi dan sistem terintegrasi.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EDUCATION ==================== -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 // LATAR BELAKANG AKADEMIK</span>
+          <h2 class="section-title" id="education-heading">Education</h2>
+          <p class="section-lead">
+            Riwayat pendidikan formal di bidang Teknik Telekomunikasi serta Teknik Komputer dan Jaringan.
+          </p>
+        </div>
+
+        <div class="education-grid">
+          <article class="card spotlight-card edu-card edu-primary reveal">
+            <div class="edu-top">
+              <span class="timeline-period">2023 – 2027</span>
+              <span class="badge badge-cyan">Sarjana Terapan (D4)</span>
+            </div>
+            <div class="edu-heading-row">
+              <div class="edu-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Politeknik Negeri Semarang</h3>
+                <p class="edu-degree">Jurusan Teknik Elektro &mdash; D4 Teknik Telekomunikasi</p>
+              </div>
+            </div>
+            <p class="edu-desc">
+              Menempuh pendidikan vokasi sarjana terapan di bidang teknik telekomunikasi, mempelajari arsitektur jaringan enterprise, sistem mikroprosesor &amp; antarmuka, serta implementasi perangkat berbasis Internet of Things.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Teknik Elektro</span>
+              <span class="tag">Teknik Telekomunikasi</span>
+              <span class="tag">Mikroprosesor &amp; Interface</span>
+              <span class="tag">CCNA Networking</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card edu-card edu-secondary reveal">
+            <div class="edu-top">
+              <span class="timeline-period">2020 – 2023</span>
+              <span class="badge badge-purple">Kejuruan (SMK)</span>
+            </div>
+            <div class="edu-heading-row">
+              <div class="edu-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>SMK Nurul Islami Semarang</h3>
+                <p class="edu-degree">Jurusan Teknik Komputer dan Jaringan (TKJ)</p>
+              </div>
+            </div>
+            <p class="edu-desc">
+              Membangun fondasi teknis di bidang jaringan komputer dasar, perakitan komputer, serta menyelesaikan Praktek Kerja Lapangan dalam pengembangan dan pemetaan data aplikasi edukasi.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Teknik Komputer &amp; Jaringan</span>
+              <span class="tag">Perakitan Komputer</span>
+              <span class="tag">Praktek Kerja Lapangan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS ==================== -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 // KOMPETENSI &amp; KEAHLIAN</span>
+          <h2 class="section-title" id="skills-heading">Skills</h2>
+          <p class="section-lead">
+            Rangkuman hard skills jaringan telekomunikasi, perangkat keras/lunak, serta soft skills dan bahasa.
+          </p>
+        </div>
+
+        <!-- Ringkasan Stack / Teknologi Utama -->
+        <div class="protocol-strip reveal" aria-label="Ringkasan keahlian dan perangkat utama">
+          <span class="protocol-label">CORE STACK //</span>
+          <div class="protocol-chips">
+            <span class="proto-chip">CCNA Networking</span>
+            <span class="proto-chip">Zabbix Monitoring</span>
+            <span class="proto-chip">Access Point</span>
+            <span class="proto-chip">IP Addressing</span>
+            <span class="proto-chip">ESP32</span>
+            <span class="proto-chip">RFID &amp; HC-SR04</span>
+            <span class="proto-chip">Operating Systems</span>
+            <span class="proto-chip">Hardware Assembly</span>
+          </div>
+        </div>
+
+        <!-- Filter Kategori Skill -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori keahlian">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="network">Networking &amp; IT</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tools">IoT &amp; Perangkat</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="soft">Soft Skills &amp; Bahasa</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="card spotlight-card skill-card reveal" data-category="network">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category">Networking &amp; Telekomunikasi</span>
+                <span class="skill-percent">CCNA Track</span>
+              </div>
+              <h3>Network &amp; Operating System Basics (CCNA)</h3>
+            </div>
+            <p class="skill-desc">Pemahaman fundamental jaringan, switching, routing, wireless essentials, keamanan jaringan enterprise, serta otomasi jaringan sesuai kurikulum Cisco Networking Academy.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Kompetensi Networking dan CCNA 85 persen">
+              <div class="skill-meter-fill" style="--skill-level: 85%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Routing &amp; Switching</span>
+              <span class="tag">Enterprise Security</span>
+              <span class="tag">OS Basics</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card skill-card reveal" data-category="network">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category">Networking &amp; IT</span>
+                <span class="skill-percent">Praktik Industri</span>
+              </div>
+              <h3>IT Support &amp; Monitoring Jaringan</h3>
+            </div>
+            <p class="skill-desc">Pengelolaan serta pencatatan alamat IP perangkat (Printer &amp; CCTV) pada sistem monitoring Zabbix, serta pemasangan jaringan komunikasi Access Point dan telepon.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Kompetensi IT Support dan Zabbix 82 persen">
+              <div class="skill-meter-fill" style="--skill-level: 82%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Zabbix</span>
+              <span class="tag">IP Addressing</span>
+              <span class="tag">Access Point</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card skill-card reveal" data-category="tools">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category purple">IoT &amp; Perangkat</span>
+                <span class="skill-percent purple">Project-Based</span>
+              </div>
+              <h3>Mikrokontroler ESP32 &amp; Sensor IoT</h3>
+            </div>
+            <p class="skill-desc">Perancangan prototipe sistem otomatis menggunakan mikrokontroler ESP32, sensor RFID, sensor ultrasonik HC-SR04, motor servo, serta integrasi dengan Web Dashboard.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Kompetensi ESP32 dan IoT 80 persen">
+              <div class="skill-meter-fill purple" style="--skill-level: 80%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">ESP32</span>
+              <span class="tag">RFID &amp; HC-SR04</span>
+              <span class="tag">Web Dashboard</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card skill-card reveal" data-category="tools">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category purple">IoT &amp; Perangkat</span>
+                <span class="skill-percent purple">Basics / Beginner</span>
+              </div>
+              <h3>Assemble Computer &amp; Microsoft Office</h3>
+            </div>
+            <p class="skill-desc">Kemampuan dasar perakitan perangkat keras komputer (Assemble Computer Basics) serta pengoperasian Microsoft Office tingkat pemula (Beginner) untuk dokumentasi dan pelaporan.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Kompetensi perakitan komputer dan Office 60 persen">
+              <div class="skill-meter-fill purple" style="--skill-level: 60%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Assemble Computer</span>
+              <span class="tag">Microsoft Office</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card skill-card reveal" data-category="soft">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category">Soft Skills</span>
+                <span class="skill-percent">Core</span>
+              </div>
+              <h3>Teamwork, Leadership &amp; Troubleshooting</h3>
+            </div>
+            <p class="skill-desc">Terbiasa berkolaborasi dan berdiskusi dalam tim proyek maupun lingkungan kerja, berpikir kritis, memimpin koordinasi tugas, serta melakukan troubleshooting teknis.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Kompetensi Teamwork Leadership dan Troubleshooting 88 persen">
+              <div class="skill-meter-fill" style="--skill-level: 88%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Teamwork</span>
+              <span class="tag">Leadership</span>
+              <span class="tag">Critical Thinking</span>
+            </div>
+          </article>
+
+          <article class="card spotlight-card skill-card reveal" data-category="soft">
+            <div class="skill-head">
+              <div class="skill-head-top">
+                <span class="skill-category purple">Bahasa</span>
+                <span class="skill-percent purple">Native / Beginner</span>
+              </div>
+              <h3>Bahasa Indonesia &amp; Bahasa Inggris</h3>
+            </div>
+            <p class="skill-desc">Penguasaan Bahasa Indonesia tingkat penutur asli (Native) untuk komunikasi dan diskusi tim, serta Bahasa Inggris tingkat pemula (Beginner) untuk memahami istilah teknis.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Kemampuan bahasa Indonesia native dan Inggris pemula">
+              <div class="skill-meter-fill purple" style="--skill-level: 75%"></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Indonesia (Native)</span>
+              <span class="tag">Inggris (Beginner)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EXPERIENCE ==================== -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 // PENGALAMAN KERJA</span>
+          <h2 class="section-title" id="experience-heading">Experience</h2>
+          <p class="section-lead">
+            Pengalaman magang industri dan praktek kerja lapangan di bidang infrastruktur jaringan dan pengembangan aplikasi.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="card spotlight-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">Februari 2026 – Agustus 2026</span>
+                <span class="badge badge-cyan">Internship</span>
+              </div>
+              <h3>IT Support (Internship)</h3>
+              <p class="timeline-subtitle">PT Pertamina Patra Niaga</p>
+              <ul class="timeline-list">
+                <li>Menginput data alamat IP pada perangkat Printer dan CCTV ke dalam sistem monitoring berbasis web Zabbix.</li>
+                <li>Berkontribusi dalam pemasangan jaringan komunikasi antarperangkat meliputi Access Point dan perangkat telepon.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node purple" aria-hidden="true"></div>
+            <div class="card spotlight-card timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">Oktober 2021 – Januari 2022</span>
+                <span class="badge badge-purple">Praktek Kerja Lapangan</span>
+              </div>
+              <h3>Software Engineer (Praktek Kerja Lapangan)</h3>
+              <p class="timeline-subtitle">Balai Pengembangan Multimedia Pendidikan dan Kebudayaan</p>
+              <ul class="timeline-list">
+                <li>Membuat aplikasi edukasi untuk kebutuhan pembelajaran tingkat sekolah dasar.</li>
+                <li>Melakukan plotting data aplikasi edukasi sesuai kategori tingkat jenjang pendidikan.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PROJECTS ==================== -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 // PENGALAMAN PROYEK</span>
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <p class="section-lead">
+            Proyek kolaboratif berbasis mikrokontroler ESP32, integrasi sensor IoT, dan pemantauan berbasis web.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proyek 1: IoT Smart Feeder ESP32 -->
+          <article class="card spotlight-card project-card reveal">
+            <div class="project-schematic" aria-hidden="true">
+              <svg viewBox="0 0 320 92" fill="none">
+                <line x1="68" y1="46" x2="136" y2="46" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.6" />
+                <line x1="188" y1="46" x2="252" y2="46" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.6" />
+                <path d="M162 22c9-7 20-7 29 0" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M167 28c6-4 13-4 19 0" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
+                <rect x="20" y="32" width="52" height="28" rx="7" fill="#07132c" stroke="#22d3ee" stroke-width="1.3" />
+                <text x="46" y="49" text-anchor="middle" fill="#a5f3fc" font-family="monospace" font-size="9">SENSOR</text>
+                <rect x="136" y="32" width="52" height="28" rx="7" fill="#07132c" stroke="#38bdf8" stroke-width="1.4" />
+                <text x="162" y="49" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="9">ESP32</text>
+                <rect x="248" y="32" width="52" height="28" rx="7" fill="#07132c" stroke="#a855f7" stroke-width="1.3" />
+                <text x="274" y="49" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="9">FEEDER</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-type">Proyek Tim &bull; Sep 2024 – Jan 2025</span>
+                <span class="mono-id">PRJ-01</span>
+              </div>
+              <h3>IoT Smart Feeder: Sistem Otomatis Pemberi Makan Hewan Peliharaan Berbasis ESP32</h3>
+              <p class="project-desc">
+                Merancang prototipe alat pemberi makan ikan akuarium otomatis berbasis Internet of Things menggunakan ESP32, termasuk melakukan troubleshooting dan penyesuaian sensor untuk meningkatkan respons sistem.
+              </p>
+              <div class="tag-row">
+                <span class="tag">ESP32</span>
+                <span class="tag">Internet of Things</span>
+                <span class="tag">Sensor Calibration</span>
+                <span class="tag">Tim</span>
+              </div>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn-link"
+                  data-project-title="IoT Smart Feeder Berbasis Mikrokontroler ESP32 (Tim)"
+                  data-project-scope="Proyek Tim • September 2024 – Januari 2025"
+                  data-project-detail="Merancang prototipe alat pemberi makan ikan akuarium secara otomatis berbasis Internet of Things menggunakan mikrokontroler ESP32. Dalam pelaksanaannya dilakukan proses troubleshooting serta kalibrasi/penyesuaian sensor agar respons sistem pemberian pakan berjalan lebih akurat dan andal."
+                  data-project-url="https://github.com/username-anda"
+                >
+                  Detail Proyek
+                </button>
+                <!-- [ISI DATA]: Ganti href ke tautan repositori/dokumentasi proyek Anda jika tersedia -->
+                <a href="https://github.com/username-anda" target="_blank" rel="noopener noreferrer" class="ext-link">
+                  [ISI DATA: Repo] &nearr;
+                  <span class="sr-only">(buka di tab baru — isi URL repositori proyek 1)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyek 2: IoT Smart Parking Automation -->
+          <article class="card spotlight-card project-card reveal">
+            <div class="project-schematic" aria-hidden="true">
+              <svg viewBox="0 0 320 92" fill="none">
+                <line x1="70" y1="28" x2="134" y2="46" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.4" />
+                <line x1="70" y1="64" x2="134" y2="46" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.4" />
+                <line x1="186" y1="46" x2="246" y2="28" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4" />
+                <line x1="186" y1="46" x2="246" y2="64" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4" />
+                <rect x="18" y="16" width="54" height="22" rx="6" fill="#07132c" stroke="#22d3ee" stroke-width="1.2" />
+                <text x="45" y="30" text-anchor="middle" fill="#a5f3fc" font-family="monospace" font-size="8.5">RFID</text>
+                <rect x="18" y="54" width="54" height="22" rx="6" fill="#07132c" stroke="#22d3ee" stroke-width="1.2" />
+                <text x="45" y="68" text-anchor="middle" fill="#a5f3fc" font-family="monospace" font-size="8.5">HC-SR04</text>
+                <rect x="134" y="32" width="52" height="28" rx="7" fill="#07132c" stroke="#38bdf8" stroke-width="1.4" />
+                <text x="160" y="49" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="9">ESP32</text>
+                <rect x="246" y="16" width="56" height="22" rx="6" fill="#07132c" stroke="#a855f7" stroke-width="1.2" />
+                <text x="274" y="30" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="8.5">SERVO</text>
+                <rect x="246" y="54" width="56" height="22" rx="6" fill="#07132c" stroke="#a855f7" stroke-width="1.2" />
+                <text x="274" y="68" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="8.5">WEB UI</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-type purple">Tugas Besar &bull; Okt – Des 2024</span>
+                <span class="mono-id">PRJ-02</span>
+              </div>
+              <h3>IoT Smart Parking Automation: Integrasi Sensor IoT &amp; Web Dashboard</h3>
+              <p class="project-desc">
+                Tugas Besar Mata Kuliah Mikroprosesor dan Interface. Merancang prototipe sistem parkir pintar dengan ESP32, sensor RFID, motor servo, sensor ultrasonik HC-SR04, serta integrasi Web Dashboard dan optimasi deteksi kendaraan.
+              </p>
+              <div class="tag-row">
+                <span class="tag">ESP32</span>
+                <span class="tag">RFID</span>
+                <span class="tag">HC-SR04</span>
+                <span class="tag">Motor Servo</span>
+                <span class="tag">Web Dashboard</span>
+              </div>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn-link"
+                  data-project-title="IoT Smart Parking Automation: Integrasi Sensor IoT & Web Dashboard"
+                  data-project-scope="Tugas Besar Mikroprosesor & Interface (Tim) • Oktober 2024 – Desember 2024"
+                  data-project-detail="Merancang prototipe tempat parkir pintar menggunakan mikrokontroler ESP32 yang terintegrasi dengan sensor RFID, sensor ultrasonik HC-SR04, motor servo sebagai penggerak palang, dan Web Dashboard pemantauan. Dilakukan pula troubleshooting dan penyesuaian sensor untuk meningkatkan respons sistem dalam mendeteksi jenis kendaraan."
+                  data-project-url="https://github.com/username-anda"
+                >
+                  Detail Proyek
+                </button>
+                <!-- [ISI DATA]: Ganti href ke tautan repositori/dokumentasi proyek Anda jika tersedia -->
+                <a href="https://github.com/username-anda" target="_blank" rel="noopener noreferrer" class="ext-link">
+                  [ISI DATA: Repo] &nearr;
+                  <span class="sr-only">(buka di tab baru — isi URL repositori proyek 2)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CERTIFICATES ==================== -->
+    <section class="section" id="certificates" aria-labelledby="certificates-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 // SERTIFIKASI</span>
+          <h2 class="section-title" id="certificates-heading">Certificates</h2>
+          <p class="section-lead">
+            Sertifikasi kompetensi jaringan dan sistem operasi dari Cisco Networking Academy.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="card spotlight-card cert-card reveal">
+            <div class="cert-top">
+              <div class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="badge badge-cyan">Februari 2026</span>
+            </div>
+            <h3>CCNA: Enterprise Networking, Security, and Automation</h3>
+            <p class="cert-issuer">Cisco Networking Academy</p>
+            <p class="cert-id">ID Kredensial: <span>[ISI DATA: ID / Tautan Verifikasi]</span></p>
+          </article>
+
+          <article class="card spotlight-card cert-card reveal">
+            <div class="cert-top">
+              <div class="cert-badge purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="badge badge-purple">Juni 2025</span>
+            </div>
+            <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+            <p class="cert-issuer">Cisco Networking Academy</p>
+            <p class="cert-id">ID Kredensial: <span>[ISI DATA: ID / Tautan Verifikasi]</span></p>
+          </article>
+
+          <article class="card spotlight-card cert-card reveal">
+            <div class="cert-top">
+              <div class="cert-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="badge badge-cyan">Februari 2025</span>
+            </div>
+            <h3>CCNA: Introduction to Networks</h3>
+            <p class="cert-issuer">Cisco Networking Academy</p>
+            <p class="cert-id">ID Kredensial: <span>[ISI DATA: ID / Tautan Verifikasi]</span></p>
+          </article>
+
+          <article class="card spotlight-card cert-card reveal">
+            <div class="cert-top">
+              <div class="cert-badge purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="badge badge-purple">November 2024</span>
+            </div>
+            <h3>Operating Systems Basics</h3>
+            <p class="cert-issuer">Cisco Networking Academy</p>
+            <p class="cert-id">ID Kredensial: <span>[ISI DATA: ID / Tautan Verifikasi]</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT ==================== -->
+    <!-- PENTING: Jangan memasukkan password, token, API key, nomor identitas, atau alamat rumah lengkap di bagian ini. -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="card spotlight-card contact-panel reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-intro">
+            <span class="section-eyebrow">07 // KONEKSI PROFESIONAL</span>
+            <h2 class="section-title" id="contact-heading">Mari Terhubung</h2>
+            <p class="section-lead">
+              Berbasis di Semarang, Jawa Tengah. Terbuka untuk diskusi teknologi telekomunikasi, jaringan komputer, proyek IoT, maupun peluang karier.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <!-- Email Profesional -->
+            <div class="contact-item">
+              <div class="contact-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Email Profesional</span>
+                <a href="mailto:mr.rifqi@gmail.com" class="contact-value" id="email-address">
+                  mr.rifqi@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                id="copy-email-btn"
+                data-copy-email="mr.rifqi@gmail.com"
+                aria-label="Salin alamat email mr.rifqi@gmail.com"
+              >
+                Salin
+              </button>
+            </div>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/username-anda"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item contact-link-card"
+            >
+              <div class="contact-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">LinkedIn</span>
+                <!-- [ISI DATA]: Ganti dengan username LinkedIn Anda -->
+                <span class="contact-value">[ISI DATA: linkedin.com/in/username-anda]</span>
+              </div>
+              <span class="arrow-indicator" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <!-- GitHub -->
+            <a
+              href="https://github.com/username-anda"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-item contact-link-card"
+            >
+              <div class="contact-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">GitHub</span>
+                <!-- [ISI DATA]: Ganti dengan username GitHub Anda -->
+                <span class="contact-value">[ISI DATA: github.com/username-anda]</span>
+              </div>
+              <span class="arrow-indicator" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Rifqi Maulana. Dibangun dengan HTML5, CSS3 &amp; JavaScript.</p>
+      <p class="footer-note">Semarang, Jawa Tengah &bull; Siap Deploy ke Vercel</p>
+    </div>
+  </footer>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Kembali ke atas halaman"
+    title="Kembali ke atas"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Modal Detail Proyek -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-scope" id="modal-scope"></span>
+          <h3 id="modal-title">Detail Proyek</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Tutup detail proyek">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-detail"></p>
+      </div>
+      <div class="modal-footer">
+        <a href="https://github.com/username-anda" id="modal-ext-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Buka Tautan Proyek
+        </a>
+        <button type="button" class="btn btn-secondary" id="modal-dismiss-btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live region notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
